@@ -1,0 +1,69 @@
+[
+  {
+    "name": "گوشی و تبلت",
+    "description": "انواع گوشی موبایل، تبلت و لوازم جانبی",
+    "image": "smartphones.jpg",
+    "displayOrder": 1,
+    "metaTitle": "خرید گوشی موبایل و تبلت",
+    "metaDescription": "بهترین قیمت گوشی‌های موبایل، تبلت‌ها و لوازم جانبی را از ما بخواهید"
+  },
+  {
+    "name": "لپ تاپ و کامپیوتر",
+    "description": "لپ تاپ، دسکتاپ، مونیتور و لوازم جانبی کامپیوتر",
+    "image": "laptops.jpg",
+    "displayOrder": 2,
+    "metaTitle": "خرید لپ تاپ و کامپیوتر",
+    "metaDescription": "لپ تاپ، کامپیوتر دسکتاپ و تمامی لوازم جانبی با بهترین قیمت"
+  },
+  {
+    "name": "هدفون و هندزفری",
+    "description": "هدفون بی‌سیم، با سیم و لوازم صوتی",
+    "image": "headphones.jpg",
+    "displayOrder": 3,
+    "metaTitle": "خرید هدفون و هندزفری",
+    "metaDescription": "بهترین برندهای هدفون و هندزفری با کیفیت صدای عالی"
+  },
+  {
+    "name": "گوشی‌های ارزان قیمت",
+    "parentCategory": "گوشی و تبلت",
+    "description": "گوشی‌های موبایل با قیمت مناسب",
+    "image": "budget-phones.jpg",
+    "displayOrder": 1
+  },
+  {
+    "name": "گوشی‌های پرچمدار",
+    "parentCategory": "گوشی و تبلت",
+    "description": "جدیدترین گوشی‌های پرچمدار بازار",
+    "image": "flagship-phones.jpg",
+    "displayOrder": 2
+  },
+  {
+    "name": "لپ تاپ گیمینگ",
+    "parentCategory": "لپ تاپ و کامپیوتر",
+    "description": "لپ تاپ‌های قدرتمند برای بازی",
+    "image": "gaming-laptops.jpg",
+    "displayOrder": 1
+  },
+  {
+    "name": "لپ تاپ اپل",
+    "parentCategory": "لپ تاپ و کامپیوتر",
+    "description": "MacBook های محبوب اپل",
+    "image": "apple-laptops.jpg",
+    "displayOrder": 2
+  },
+  {
+    "name": "هدفون بی‌سیم",
+    "parentCategory": "هدفون و هندزفری",
+    "description": "هدفون‌های بلوتوثی و بی‌سیم",
+    "image": "wireless-headphones.jpg",
+    "displayOrder": 1
+  },
+  {
+    "name": "هدفون گیمینگ",
+    "parentCategory": "هدفون و هندزفری",
+    "description": "هدفون‌های مخصوص بازی",
+    "image": "gaming-headphones.jpg",
+    "displayOrder": 2
+  }
+]
+

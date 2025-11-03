@@ -1,0 +1,252 @@
+[
+  {
+    "name": "گوشی موبایل سامسونگ گلکسی S24 Ultra",
+    "description": "پرچمدار جدید سامسونگ با پردازنده قدرتمند Snapdragon 8 Gen 3، نمایشگر 6.8 اینچی با وضوح 2K، حافظه داخلی 256GB و رم 12GB. دوربین 200 مگاپیکسلی با قابلیت فیلمبرداری 8K و هوش مصنوعی پیشرفته.",
+    "shortDescription": "پرچمدار سامسونگ با دوربین 200 مگاپیکسل",
+    "category": "گوشی‌های پرچمدار",
+    "brand": "Samsung",
+    "price": 45000000,
+    "compareAtPrice": 50000000,
+    "stock": 15,
+    "images": [
+      { "url": "s24-ultra-1.jpg", "isPrimary": true },
+      { "url": "s24-ultra-2.jpg", "isPrimary": false },
+      { "url": "s24-ultra-3.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "6.8 اینچی 2K AMOLED" },
+      { "name": "پردازنده", "value": "Snapdragon 8 Gen 3" },
+      { "name": "RAM", "value": "12GB" },
+      { "name": "حافظه داخلی", "value": "256GB" },
+      { "name": "دوربین پشتی", "value": "200MP + 50MP + 12MP + 10MP" },
+      { "name": "باتری", "value": "5000mAh" },
+      { "name": "سیستم عامل", "value": "Android 14" }
+    ],
+    "tags": ["پرچمدار", "Samsung", "Snapdragon", "200MP"],
+    "isFeatured": true
+  },
+  {
+    "name": "گوشی موبایل آیفون 15 پرو مکس",
+    "description": "جدیدترین گوشی اپل با تراشه A17 Pro، نمایشگر 6.7 اینچی Super Retina XDR، حافظه داخلی 256GB و دوربین 48 مگاپیکسل با قابلیت زوم اپتیکال 5X.",
+    "shortDescription": "جدیدترین آیفون با تراشه A17 Pro",
+    "category": "گوشی‌های پرچمدار",
+    "brand": "Apple",
+    "price": 48000000,
+    "compareAtPrice": 52000000,
+    "stock": 8,
+    "images": [
+      { "url": "iphone-15-pro-max-1.jpg", "isPrimary": true },
+      { "url": "iphone-15-pro-max-2.jpg", "isPrimary": false },
+      { "url": "iphone-15-pro-max-3.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "6.7 اینچی Super Retina XDR" },
+      { "name": "پردازنده", "value": "A17 Pro" },
+      { "name": "RAM", "value": "8GB" },
+      { "name": "حافظه داخلی", "value": "256GB" },
+      { "name": "دوربین پشتی", "value": "48MP + 12MP + 12MP" },
+      { "name": "باتری", "value": "4441mAh" },
+      { "name": "سیستم عامل", "value": "iOS 17" }
+    ],
+    "tags": ["iPhone", "Apple", "A17", "Pro Max"],
+    "isFeatured": true
+  },
+  {
+    "name": "گوشی موبایل شیائومی ردمی نوت 13 پرو",
+    "description": "گوشی قدرتمند با پردازنده MediaTek Dimensity 7200 Ultra، نمایشگر 6.67 اینچی AMOLED، حافظه داخلی 128GB و رم 8GB، دوربین 200 مگاپیکسل و باتری 5100mAh.",
+    "shortDescription": "گوشی قدرتمند با دوربین 200 مگاپیکسل",
+    "category": "گوشی‌های ارزان قیمت",
+    "brand": "Xiaomi",
+    "price": 12000000,
+    "compareAtPrice": 15000000,
+    "stock": 50,
+    "images": [
+      { "url": "redmi-note-13-pro-1.jpg", "isPrimary": true },
+      { "url": "redmi-note-13-pro-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "6.67 اینچی AMOLED" },
+      { "name": "پردازنده", "value": "Dimensity 7200 Ultra" },
+      { "name": "RAM", "value": "8GB" },
+      { "name": "حافظه داخلی", "value": "128GB" },
+      { "name": "دوربین پشتی", "value": "200MP + 8MP + 2MP" },
+      { "name": "باتری", "value": "5100mAh" },
+      { "name": "سیستم عامل", "value": "Android 13" }
+    ],
+    "tags": ["Redmi", "Xiaomi", "ارزان قیمت"],
+    "isFeatured": true
+  },
+  {
+    "name": "لپ تاپ اپل مک بوک پرو M3 14 اینچ",
+    "description": "لپ تاپ فوق‌العاده قدرتمند اپل با تراشه M3، نمایشگر 14.2 اینچی Liquid Retina XDR، حافظه SSD 512GB و رم 18GB. مناسب برای گرافیست‌ها و برنامه‌نویسان.",
+    "shortDescription": "لپ تاپ اپل با تراشه M3",
+    "category": "لپ تاپ اپل",
+    "brand": "Apple",
+    "price": 95000000,
+    "compareAtPrice": 105000000,
+    "stock": 10,
+    "images": [
+      { "url": "macbook-pro-m3-1.jpg", "isPrimary": true },
+      { "url": "macbook-pro-m3-2.jpg", "isPrimary": false },
+      { "url": "macbook-pro-m3-3.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "14.2 اینچی Liquid Retina XDR" },
+      { "name": "پردازنده", "value": "Apple M3" },
+      { "name": "RAM", "value": "18GB" },
+      { "name": "حافظه داخلی", "value": "512GB SSD" },
+      { "name": "گرافیک", "value": "GPU 14-core" },
+      { "name": "باتری", "value": "آپ تا 22 ساعت" },
+      { "name": "سیستم عامل", "value": "macOS Sonoma" }
+    ],
+    "tags": ["MacBook", "Apple", "M3", "Pro"],
+    "isFeatured": true
+  },
+  {
+    "name": "لپ تاپ ایسوس ROG Zephyrus G16",
+    "description": "لپ تاپ گیمینگ حرفه‌ای با پردازنده Intel Core i9-13980HX، کارت گرافیک NVIDIA RTX 4080، نمایشگر 16 اینچی QHD 165Hz، حافظه SSD 1TB و رم 32GB DDR5.",
+    "shortDescription": "لپ تاپ گیمینگ با RTX 4080",
+    "category": "لپ تاپ گیمینگ",
+    "brand": "ASUS",
+    "price": 85000000,
+    "compareAtPrice": 92000000,
+    "stock": 5,
+    "images": [
+      { "url": "rog-zephyrus-g16-1.jpg", "isPrimary": true },
+      { "url": "rog-zephyrus-g16-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "16 اینچی QHD 165Hz" },
+      { "name": "پردازنده", "value": "Intel Core i9-13980HX" },
+      { "name": "RAM", "value": "32GB DDR5" },
+      { "name": "حافظه داخلی", "value": "1TB SSD" },
+      { "name": "گرافیک", "value": "NVIDIA RTX 4080" },
+      { "name": "باتری", "value": "90Wh" },
+      { "name": "سیستم عامل", "value": "Windows 11" }
+    ],
+    "tags": ["ROG", "گیمینگ", "RTX", "Intel"],
+    "isFeatured": true
+  },
+  {
+    "name": "هدفون سونی WH-1000XM5",
+    "description": "هدفون نویز کنسلینگ برتر سونی با فناوری Noise Cancelling AI، کیفیت صدای Hi-Res Audio، باتری 30 ساعته و شارژ سریع 3 دقیقه‌ای.",
+    "shortDescription": "هدفون نویز کنسلینگ برتر سونی",
+    "category": "هدفون بی‌سیم",
+    "brand": "Sony",
+    "price": 15000000,
+    "compareAtPrice": 17500000,
+    "stock": 30,
+    "images": [
+      { "url": "sony-wh1000xm5-1.jpg", "isPrimary": true },
+      { "url": "sony-wh1000xm5-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نوع", "value": "Over-ear" },
+      { "name": "نویز کنسلینگ", "value": "فعال" },
+      { "name": "کیفیت صدا", "value": "Hi-Res Audio" },
+      { "name": "باتری", "value": "30 ساعت" },
+      { "name": "بلوتوث", "value": "5.2" },
+      { "name": "وزن", "value": "250 گرم" }
+    ],
+    "tags": ["Sony", "Noise Cancelling", "بی‌سیم"],
+    "isFeatured": true
+  },
+  {
+    "name": "هدفون هواوی Freebuds Pro 3",
+    "description": "گوشی‌های بی‌سیم هواوی با نویز کنسلینگ پیشرفته، کیفیت صدای Hi-Fi، باتری 31 ساعته و شارژ وایرلس. مناسب برای تماس و موسیقی.",
+    "shortDescription": "گوشی بی‌سیم با نویز کنسلینگ",
+    "category": "هدفون بی‌سیم",
+    "brand": "Huawei",
+    "price": 8500000,
+    "compareAtPrice": 10500000,
+    "stock": 45,
+    "images": [
+      { "url": "huawei-freebuds-pro3-1.jpg", "isPrimary": true },
+      { "url": "huawei-freebuds-pro3-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نوع", "value": "In-ear" },
+      { "name": "نویز کنسلینگ", "value": "فعال" },
+      { "name": "کیفیت صدا", "value": "Hi-Fi" },
+      { "name": "باتری", "value": "31 ساعت" },
+      { "name": "بلوتوث", "value": "5.3" },
+      { "name": "وزن", "value": "5.8 گرم" }
+    ],
+    "tags": ["Huawei", "Earbuds", "بی‌سیم"],
+    "isFeatured": false
+  },
+  {
+    "name": "هدفون کورسیر VIRTUSO SE",
+    "description": "هدفون حرفه‌ای گیمینگ کورسیر با میکروفون دیتچیبل، کیفیت صدای Ultra-Low Latency، نویز کنسلینگ و باتری 20 ساعته.",
+    "shortDescription": "هدفون گیمینگ حرفه‌ای",
+    "category": "هدفون گیمینگ",
+    "brand": "Corsair",
+    "price": 12000000,
+    "compareAtPrice": 14000000,
+    "stock": 25,
+    "images": [
+      { "url": "corsair-virtuoso-se-1.jpg", "isPrimary": true },
+      { "url": "corsair-virtuoso-se-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نوع", "value": "Over-ear" },
+      { "name": "میکروفون", "value": "دیتچیبل" },
+      { "name": "کیفیت صدا", "value": "Ultra-Low Latency" },
+      { "name": "باتری", "value": "20 ساعت" },
+      { "name": "اتصال", "value": "USB/Wireless" },
+      { "name": "وزن", "value": "330 گرم" }
+    ],
+    "tags": ["Corsair", "گیمینگ", "دیتچیبل"],
+    "isFeatured": false
+  },
+  {
+    "name": "تبلت اپل آیپد پرو 12.9 اینچ",
+    "description": "تبلت قدرتمند اپل با تراشه M2، نمایشگر 12.9 اینچی Liquid Retina XDR، حافظه داخلی 256GB و قلم Apple Pencil. مناسب برای طراحی و تولید محتوا.",
+    "shortDescription": "تبلت اپل با تراشه M2",
+    "category": "گوشی‌های ارزان قیمت",
+    "brand": "Apple",
+    "price": 45000000,
+    "compareAtPrice": 50000000,
+    "stock": 12,
+    "images": [
+      { "url": "ipad-pro-12.9-1.jpg", "isPrimary": true },
+      { "url": "ipad-pro-12.9-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "12.9 اینچی Liquid Retina XDR" },
+      { "name": "پردازنده", "value": "Apple M2" },
+      { "name": "حافظه داخلی", "value": "256GB" },
+      { "name": "دوربین پشتی", "value": "12MP + 10MP" },
+      { "name": "باتری", "value": "آپ تا 10 ساعت" },
+      { "name": "سیستم عامل", "value": "iPadOS 16" }
+    ],
+    "tags": ["iPad", "Apple", "M2"],
+    "isFeatured": false
+  },
+  {
+    "name": "لپ تاپ لنوو ThinkPad X1 Carbon",
+    "description": "لپ تاپ اولترابوک لنوو با پردازنده Intel Core i7-1370P، نمایشگر 14 اینچی 2.8K OLED، حافظه SSD 512GB و رم 16GB. مناسب برای محیط‌های کاری حرفه‌ای.",
+    "shortDescription": "لپ تاپ اولترابوک لنوو",
+    "category": "لپ تاپ اپل",
+    "brand": "Lenovo",
+    "price": 55000000,
+    "compareAtPrice": 60000000,
+    "stock": 8,
+    "images": [
+      { "url": "lenovo-thinkpad-x1-1.jpg", "isPrimary": true },
+      { "url": "lenovo-thinkpad-x1-2.jpg", "isPrimary": false }
+    ],
+    "attributes": [
+      { "name": "نمایشگر", "value": "14 اینچی 2.8K OLED" },
+      { "name": "پردازنده", "value": "Intel Core i7-1370P" },
+      { "name": "RAM", "value": "16GB" },
+      { "name": "حافظه داخلی", "value": "512GB SSD" },
+      { "name": "گرافیک", "value": "Intel Iris Xe" },
+      { "name": "باتری", "value": "57Wh" },
+      { "name": "سیستم عامل", "value": "Windows 11" }
+    ],
+    "tags": ["ThinkPad", "Lenovo", "اولترابوک"],
+    "isFeatured": false
+  }
+]
+

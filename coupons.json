@@ -1,0 +1,85 @@
+[
+  {
+    "code": "WELCOME20",
+    "name": "خوش‌آمدگویی 20 درصد",
+    "description": "تخفیف 20 درصدی برای اولین خرید",
+    "type": "percentage",
+    "value": 20,
+    "minimumPurchase": 1000000,
+    "maximumDiscount": 5000000,
+    "usageLimit": 1000,
+    "perUserLimit": 1,
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2025-12-31T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": true
+  },
+  {
+    "code": "FLASHSALE1000",
+    "name": "فلش‌فروش 100 هزار تومان",
+    "description": "تخفیف 100 هزار تومانی برای خرید بالای 5 میلیون",
+    "type": "fixed",
+    "value": 1000000,
+    "minimumPurchase": 5000000,
+    "usageLimit": 500,
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2024-06-30T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": true
+  },
+  {
+    "code": "VIP50",
+    "name": "ویژه اعضای VIP",
+    "description": "تخفیف 50 درصدی برای اعضای VIP",
+    "type": "percentage",
+    "value": 50,
+    "minimumPurchase": 2000000,
+    "usageLimit": 100,
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2025-12-31T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": false
+  },
+  {
+    "code": "NEWYEAR2024",
+    "name": "سال نو 2024",
+    "description": "تخفیف ویژه سال نو 2024",
+    "type": "percentage",
+    "value": 25,
+    "minimumPurchase": 10000000,
+    "maximumDiscount": 10000000,
+    "usageLimit": null,
+    "perUserLimit": 5,
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2024-03-20T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": true
+  },
+  {
+    "code": "MOBILE10",
+    "name": "تخفیف گوشی",
+    "description": "تخفیف 10 درصدی برای خرید گوشی موبایل",
+    "type": "percentage",
+    "value": 10,
+    "minimumPurchase": 5000000,
+    "applicableCategories": ["گوشی‌های ارزان قیمت", "گوشی‌های پرچمدار"],
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2024-12-31T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": true
+  },
+  {
+    "code": "BIRTHDAY15",
+    "name": "تولد مبارک",
+    "description": "تخفیف 15 درصدی برای جشن تولد شما",
+    "type": "percentage",
+    "value": 15,
+    "minimumPurchase": 0,
+    "usageLimit": 2000,
+    "validFrom": "2024-01-01T00:00:00.000Z",
+    "validUntil": "2024-12-31T23:59:59.000Z",
+    "isActive": true,
+    "isPublic": true
+  }
+]
+

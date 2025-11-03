@@ -1,0 +1,645 @@
+### Authentication API Tests
+### Base URL
+@baseUrl = http://localhost:3000/api/v1/auth
+
+### Variables (تغییر این مقادیر را با داده‌های واقعی جایگزین کنید)
+@testEmail = test@example.com
+@testPhone = 09123456789
+@testPassword = Test1234@
+@testCode = 12345
+@testSessionToken = your-session-token-here
+@testResetToken = your-reset-token-here
+@testToken = your-jwt-token-here
+
+### ============================================
+### PUBLIC ROUTES - TEST
+### ============================================
+
+### 1. Normal Signup
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{
+  "name": "علی احمدی",
+  "username": "ali_ahmadi",
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}",
+  "passwordConfirm": "{{testPassword}}",
+  "termsAccepted": true,
+  "securityQuestions": [
+    {
+      "question": "نام شهر محل تولد شما چیست؟",
+      "answer": "تهران"
+    },
+    {
+      "question": "نام اولین حیوان خانگی شما چه بود؟",
+      "answer": "سگ"
+    },
+    {
+      "question": "نام معلم محبوب شما در دبیرستان چه بود؟",
+      "answer": "احمدی"
+    }
+  ],
+  "birthDate": "1990-01-01",
+  "phone": "{{testPhone}}"
+}
+
+### 2. Quick Signup
+POST {{baseUrl}}/quick-signup
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}",
+  "securityQuestions": [
+    {
+      "question": "نام شهر محل تولد شما چیست؟",
+      "answer": "تهران"
+    },
+    {
+      "question": "نام اولین حیوان خانگی شما چه بود؟",
+      "answer": "سگ"
+    },
+    {
+      "question": "نام معلم محبوب شما در دبیرستان چه بود؟",
+      "answer": "احمدی"
+    }
+  ]
+}
+
+### 3. Check Username
+POST {{baseUrl}}/check-username
+Content-Type: application/json
+
+{
+  "username": "ali_ahmadi"
+}
+
+### 4. Check Email
+POST {{baseUrl}}/check-email
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}"
+}
+
+### 5. Login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+
+### 6. Verify Email (GET - Use in browser)
+GET {{baseUrl}}/verify-email?token=your-verification-token-here
+
+### 7. Resend Email Verification
+POST {{baseUrl}}/resend-email-verification
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}"
+}
+
+### ============================================
+### FORGOT PASSWORD FLOW - TEST
+### ============================================
+
+### Step 1: Forgot Password - Request Code
+POST {{baseUrl}}/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}"
+}
+
+### Step 2: Verify Forgot Password Code
+### بعد از دریافت کد از ایمیل/پیامک، این API را صدا بزنید
+POST {{baseUrl}}/verify-forgot-password-code
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}",
+  "code": "{{testCode}}"
+}
+### Response شامل: questions, sessionToken, expiresIn
+
+### Step 3: Verify Security Answers
+### بعد از دریافت sessionToken از مرحله قبل
+### نکته: حتی اگر پاسخ سوالات اشتباه باشد، resetToken داده می‌شود (اما hint نمایش داده نمی‌شود)
+POST {{baseUrl}}/verify-security-answers
+Content-Type: application/json
+
+{
+  "sessionToken": "{{testSessionToken}}",
+  "email": "{{testEmail}}",
+  "answers": ["تهران", "سگ", "احمدی"]
+}
+### Response شامل: 
+### - اگر درست: hint (سه رقم آخر رمز), resetToken, expiresIn
+### - اگر اشتباه: resetToken, expiresIn, hint: null, attemptsRemaining
+
+### Step 4: Reset Password
+### بعد از دریافت resetToken از مرحله قبل
+POST {{baseUrl}}/reset-password
+Content-Type: application/json
+
+{
+  "token": "{{testResetToken}}",
+  "newPassword": "NewPass1234@",
+  "passwordConfirm": "NewPass1234@"
+}
+
+### Resend Forgot Password Code
+POST {{baseUrl}}/resend-forgot-password-code
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}"
+}
+
+### ============================================
+### PROTECTED ROUTES - TEST
+### ============================================
+
+### Get Current User (نیاز به token دارد)
+GET {{baseUrl}}/me
+Authorization: Bearer {{testToken}}
+Cookie: jwt={{testToken}}
+
+### Update User Info (نیاز به token دارد)
+PATCH {{baseUrl}}/update-me
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "name": "علی احمدی جدید",
+  "username": "ali_new"
+}
+
+### Complete Profile (برای quick signup)
+PATCH {{baseUrl}}/complete-profile
+Authorization: Bearer {{testToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="name"
+
+علی احمدی
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="username"
+
+ali_complete
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="birthDate"
+
+1990-01-01
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="photo"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./path/to/photo.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Update Password (نیاز به token دارد)
+PATCH {{baseUrl}}/update-password
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{testPassword}}",
+  "newPassword": "NewPass1234@",
+  "newPasswordConfirm": "NewPass1234@"
+}
+
+### Logout
+POST {{baseUrl}}/logout
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### OAuth - Google Sign In
+### ============================================
+
+### Google OAuth Sign In
+POST {{baseUrl}}/oauth/google
+Content-Type: application/json
+
+{
+  "token": "google-id-token-here"
+}
+
+### ============================================
+### PRODUCTS API
+### ============================================
+
+@productsUrl = http://localhost:3000/api/v1/products
+
+### Get All Products
+GET {{productsUrl}}/
+
+### Get Featured Products
+GET {{productsUrl}}/featured
+
+### Search Products
+GET {{productsUrl}}/search?q=گوشی
+
+### Get Products by Category
+GET {{productsUrl}}/category/gushehae-parchmdar
+
+### Get Single Product
+GET {{productsUrl}}/gusheh-muayil-samnsung-glksi-s24-ultra
+
+### ============================================
+### CATEGORIES API
+### ============================================
+
+@categoriesUrl = http://localhost:3000/api/v1/categories
+
+### Get All Categories
+GET {{categoriesUrl}}/
+
+### Get Single Category
+GET {{categoriesUrl}}/gusheh-va-talat
+
+### Get Category Stats (Admin/Shop Manager Only)
+GET {{categoriesUrl}}/stats/{{categoryId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### CART API (Protected)
+### ============================================
+
+@cartUrl = http://localhost:3000/api/v1/cart
+
+### Get My Cart
+GET {{cartUrl}}/
+Authorization: Bearer {{testToken}}
+
+### Add to Cart
+POST {{cartUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "productId": "{{productId}}",
+  "quantity": 2
+}
+
+### Update Cart Item
+PATCH {{cartUrl}}/item/{{itemId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Remove from Cart
+DELETE {{cartUrl}}/item/{{itemId}}
+Authorization: Bearer {{testToken}}
+
+### Apply Coupon
+POST {{cartUrl}}/apply-coupon
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "couponCode": "WELCOME20"
+}
+
+### Remove Coupon
+POST {{cartUrl}}/remove-coupon
+Authorization: Bearer {{testToken}}
+
+### Clear Cart
+DELETE {{cartUrl}}/
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### ORDERS API (Protected)
+### ============================================
+
+@ordersUrl = http://localhost:3000/api/v1/orders
+
+### Create Order
+POST {{ordersUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "shippingAddress": {
+    "title": "خانه",
+    "firstName": "علی",
+    "lastName": "احمدی",
+    "phone": "09123456789",
+    "province": "تهران",
+    "city": "تهران",
+    "postalCode": "1234567890",
+    "addressLine1": "خیابان ولیعصر، پلاک 123"
+  },
+  "paymentMethod": "online",
+  "notes": "لطفا بعد از ظهر ارسال کنید"
+}
+
+### Get My Orders
+GET {{ordersUrl}}/my-orders
+Authorization: Bearer {{testToken}}
+
+### Get Single Order
+GET {{ordersUrl}}/ORD12345678
+Authorization: Bearer {{testToken}}
+
+### Cancel Order
+PATCH {{ordersUrl}}/cancel/ORD12345678
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### COUPONS API
+### ============================================
+
+@couponsUrl = http://localhost:3000/api/v1/coupons
+
+### Get Public Coupons
+GET {{couponsUrl}}/public
+
+### Validate Coupon
+POST {{couponsUrl}}/validate
+Content-Type: application/json
+
+{
+  "code": "WELCOME20",
+  "cartTotal": 5000000
+}
+
+### ============================================
+### ADDRESSES API (Protected)
+### ============================================
+
+@addressesUrl = http://localhost:3000/api/v1/addresses
+
+### Get My Addresses
+GET {{addressesUrl}}/
+Authorization: Bearer {{testToken}}
+
+### Create Address
+POST {{addressesUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "title": "خانه",
+  "firstName": "علی",
+  "lastName": "احمدی",
+  "phone": "09123456789",
+  "province": "تهران",
+  "city": "تهران",
+  "postalCode": "1234567890",
+  "addressLine1": "خیابان ولیعصر، پلاک 123",
+  "isDefault": true
+}
+
+### Update Address
+PATCH {{addressesUrl}}/{{addressId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "firstName": "محمد",
+  "lastName": "رضایی"
+}
+
+### Set Default Address
+PATCH {{addressesUrl}}/{{addressId}}/set-default
+Authorization: Bearer {{testToken}}
+
+### Delete Address
+DELETE {{addressesUrl}}/{{addressId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### REVIEWS API
+### ============================================
+
+@reviewsUrl = http://localhost:3000/api/v1/reviews
+
+### Get Product Reviews
+GET {{reviewsUrl}}/product/{{productId}}
+
+### Create Review (Protected)
+POST {{reviewsUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "productId": "{{productId}}",
+  "rating": 5,
+  "title": "عالی بود",
+  "comment": "محصول بسیار با کیفیت و عالی بود",
+  "orderNumber": "ORD12345678"
+}
+
+### Update Review (Protected)
+PATCH {{reviewsUrl}}/{{reviewId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "comment": "خوب بود ولی انتظار بیشتر داشتم"
+}
+
+### Delete Review (Protected)
+DELETE {{reviewsUrl}}/{{reviewId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### ADMIN/SHOP MANAGER - PRODUCTS
+### ============================================
+
+### Create Product (Admin/Shop Manager Only)
+POST {{productsUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "name": "گوشی موبایل سامسونگ گلکسی S24",
+  "description": "گوشی پرچمدار جدید سامسونگ",
+  "shortDescription": "پرچمدار سامسونگ",
+  "category": "{{categoryId}}",
+  "brand": "Samsung",
+  "price": 40000000,
+  "compareAtPrice": 45000000,
+  "stock": 20,
+  "isFeatured": true
+}
+
+### Update Product (Admin/Shop Manager Only)
+PATCH {{productsUrl}}/{{productId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "price": 38000000,
+  "stock": 25
+}
+
+### Delete Product (Admin/Shop Manager Only)
+DELETE {{productsUrl}}/{{productId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### ADMIN/SHOP MANAGER - CATEGORIES
+### ============================================
+
+### Create Category (Admin/Shop Manager Only)
+POST {{categoriesUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "name": "دسته‌بندی جدید",
+  "description": "توضیحات دسته‌بندی",
+  "displayOrder": 10
+}
+
+### Update Category (Admin/Shop Manager Only)
+PATCH {{categoriesUrl}}/{{categoryId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "description": "توضیحات جدید"
+}
+
+### Delete Category (Admin/Shop Manager Only)
+DELETE {{categoriesUrl}}/{{categoryId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### ADMIN/SHOP MANAGER - COUPONS
+### ============================================
+
+### Get All Coupons (Admin/Shop Manager Only)
+GET {{couponsUrl}}/
+Authorization: Bearer {{testToken}}
+
+### Create Coupon (Admin/Shop Manager Only)
+POST {{couponsUrl}}/
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "code": "SALE30",
+  "name": "تخفیف 30 درصدی",
+  "description": "تخفیف ویژه 30 درصدی",
+  "type": "percentage",
+  "value": 30,
+  "minimumPurchase": 1000000,
+  "maximumDiscount": 10000000,
+  "usageLimit": 500,
+  "validFrom": "2024-01-01T00:00:00.000Z",
+  "validUntil": "2024-12-31T23:59:59.000Z",
+  "isActive": true,
+  "isPublic": true
+}
+
+### Update Coupon (Admin/Shop Manager Only)
+PATCH {{couponsUrl}}/{{couponId}}
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "value": 35
+}
+
+### Delete Coupon (Admin/Shop Manager Only)
+DELETE {{couponsUrl}}/{{couponId}}
+Authorization: Bearer {{testToken}}
+
+### ============================================
+### ADMIN/SUPPORT - ORDERS
+### ============================================
+
+### Get All Orders (Admin/Support Only)
+GET {{ordersUrl}}/admin/all
+Authorization: Bearer {{testToken}}
+
+### Update Order Status (Admin/Shop Manager Only)
+PATCH {{ordersUrl}}/admin/ORD12345678
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "status": "shipped",
+  "trackingNumber": "IR123456789"
+}
+
+### ============================================
+### ADMIN/SUPPORT - REVIEWS
+### ============================================
+
+### Get All Reviews (Admin/Support Only)
+GET {{reviewsUrl}}/admin/all
+Authorization: Bearer {{testToken}}
+
+### Approve Review (Admin/Support Only)
+PATCH {{reviewsUrl}}/admin/{{reviewId}}/approve
+Authorization: Bearer {{testToken}}
+
+### Reply to Review (Admin/Support Only)
+PATCH {{reviewsUrl}}/admin/{{reviewId}}/reply
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "message": "با تشکر از شما برای بازخورد ارزشمند"
+}
+
+### ============================================
+### PAYMENT API (Protected)
+### ============================================
+
+@paymentsUrl = http://localhost:3000/api/v1/payments
+
+### Create Payment Intent
+POST {{paymentsUrl}}/intent
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "shippingAddress": {
+    "title": "خانه",
+    "firstName": "علی",
+    "lastName": "احمدی",
+    "phone": "09123456789",
+    "province": "تهران",
+    "city": "تهران",
+    "postalCode": "1234567890",
+    "addressLine1": "خیابان ولیعصر، پلاک 123"
+  },
+  "paymentMethod": "online"
+}
+
+### Confirm Payment
+POST {{paymentsUrl}}/confirm
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "paymentIntentId": "pi_1234567890",
+  "shippingAddress": {
+    "title": "خانه",
+    "firstName": "علی",
+    "lastName": "احمدی",
+    "phone": "09123456789",
+    "province": "تهران",
+    "city": "تهران",
+    "postalCode": "1234567890",
+    "addressLine1": "خیابان ولیعصر، پلاک 123"
+  },
+  "paymentMethod": "online",
+  "notes": "لطفا با احتیاط ارسال کنید"
+}
+
